@@ -1,0 +1,291 @@
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    flex: 1;
+}
+
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: rgb(36, 35, 35) !important;
+}
+
+/* Footer */
+
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+
+.f-info-links,.f-info-socials,.f-info-brand{
+    width: 100%;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+.f-info-socials i{
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.f-info{
+    width: 100%;
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    text-align: center;
+}
+
+/* cards */
+
+.card-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+.listing-card{
+    border: none !important;
+    margin-bottom: 1rem;
+}
+
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body{
+     padding: 16px 20px !important;
+}
+
+.card-text{
+    /* font-weight: 400 !important; */
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+.listing-link{
+    text-decoration: none;
+}
+
+/* card effect */
+.card-img-overlay{
+    opacity: 0;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+.starability-result{
+    transform: scale(0.7);
+    transform-origin: left;
+    margin-bottom: 10px;
+}
+
+.delete-btn {
+    background: transparent;
+    color: #dc3545;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.2s ease;
+    margin-top: 5px;
+    margin-left: 20px;
+}
+
+.delete-btn:hover {
+    text-decoration: underline;
+    color: #b02a37;
+}
+
+/* new page style */
+.add-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* edit page */
+.edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* show page */
+
+
+.show-img{
+    height: 30vh;
+}
+
+.btns{
+    display: flex;
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Map styling */
+#map {
+    height: 400px;   
+    width: 70% ;  
+}
+
+.suggestions-box {
+  position: absolute;
+  width: 100%;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: none;
+  border-top: none;
+  z-index: 9999;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.suggestions-box div {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.suggestions-box div:hover {
+  background-color: #f1f1f1;
+}
+
+
+.comment-wrapper {
+    position: relative; 
+}
+
+.emoji-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    border: none;
+    background: transparent;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 10;
+}
+
+textarea {
+    padding-right: 40px; 
+}
+
+.emoji-picker-container {
+    position: absolute;
+    bottom: 50px; 
+    right: 10px;
+    z-index: 100;
+    display: none;
+}
+
+.review-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.reaction-btn {
+    border: none;
+    background: #f2f2f2;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: 0.2s ease;
+}
+
+.reaction-btn:hover {
+    background: #e6e6e6;
+}
+
+
+.like-btn.active, .dislike-btn.active {
+    color: black;
+}
+
+/* Heart active */
+.heart-btn.active i {
+    color: red;
+    transform: scale(1.2);
+}
+
+.form-control.is-valid,
+.form-control.is-invalid {
+    padding-right: 4rem;
+    background-position: right 2.5rem center;
+}
+
+.password-field{
+    position: relative;
+}
+
+.password-field input{
+    padding-right: 45px;
+}
+
+.toggle-password{
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-20%);
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+}
+
+.toggle-password:hover{
+    color: black;
+}
+
+.heart-icon{
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    z-index: 10;
+}
+
+.heart-icon path{
+    fill: rgba(0,0,0,0.45); 
+    stroke: white;          
+    stroke-width: 2;
+}
+
+.heart-icon:hover{
+    transform: scale(1.15);
+}
+
+.listing-card{
+    position: relative;
+}
