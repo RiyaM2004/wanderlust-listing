@@ -10,7 +10,7 @@ const Listing = require("../models/listing");
 
 
 //Search suggestion
-router.get("/search/suggestions", async (req, res) => {
+router.get("/search/suggestions", wrapAsync(async (req, res) => {
     const { q } = req.query;
 
     if (!q) return res.json([]);
@@ -25,7 +25,13 @@ router.get("/search/suggestions", async (req, res) => {
     .limit(5);
 
     res.json(listings);
-});
+}));
+
+//New Route
+router.get("/new", isLoggedIn, listingController.renderNewForm);
+
+// Category filter
+router.get("/category/:category", wrapAsync(listingController.filterByCategory));
 
 router
   .route("/")
@@ -37,9 +43,12 @@ router
     wrapAsync(listingController.createListing)
 );
 
-
-//New Route
-router.get("/new", isLoggedIn, listingController.renderNewForm);
+router.get(
+  "/:id/edit",
+  isLoggedIn,
+  isOwner,
+  wrapAsync(listingController.renderEditForm)
+);
 
 // Single listing routes
 router
@@ -55,15 +64,5 @@ router
     isLoggedIn, 
     isOwner,
     wrapAsync(listingController.destroyListing));    
-
-
-//Edit route
-router.get("/:id/edit", 
-    isLoggedIn,
-    isOwner, 
-    wrapAsync(listingController.renderEditForm));
-
-// Category filter
-router.get("/category/:category", wrapAsync(listingController.filterByCategory));
 
 module.exports = router;

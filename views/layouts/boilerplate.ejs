@@ -4,27 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WanderLust</title>
+    <link rel="icon" href="/favicon.ico">
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/filters.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/rating.css">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.css" />
     
 
     
 </head>
-<body>
+<body data-user="<%= currUser ? 'true' : 'false' %>">
+  
     <%- include("../includes/navbar.ejs") %>
+    <div id="popup-msg" class="popup-msg"></div>
     <div class="container">
         <%- include("../includes/flash.ejs") %><%- body %>
     </div>
+
+    
     <%- include("../includes/footer.ejs") %>
+
+    <!-- Mobile Bottom Navbar -->
+  <div class="mobile-bottom-nav">
+
+  <a href="/listings" class="bottom-item">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Explore</span>
+  </a>
+
+  <a href="/wishlist" class="bottom-item">
+    <i class="fa-regular fa-heart"></i>
+    <span>Wishlists</span>
+  </a>
+
+  <% if(!currUser){ %>
+  <a href="/login" class="bottom-item">
+    <i class="fa-regular fa-user"></i>
+    <span>Log in</span>
+  </a>
+  <% } %>
+
+  <% if(currUser){ %>
+  <a href="/profile" class="bottom-item">
+    <i class="fa-regular fa-user"></i>
+    <span>Profile</span>
+  </a>
+  <% } %>
+
+</div>
+
+<div id="loginOverlay" class="overlay hidden">
+  <div class="login-modal">
+    <h3>Login</h3>
+
+    <form id="loginForm" action="/login" method="POST">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+
+      <button class="btn btn-success w-100 mt-2">Login</button>
+    </form>
+
+    <p class="mt-2">
+      Don't have an account?
+      <a href="/signup">Sign up</a>
+    </p>
+
+    <span class="close-btn">&times;</span>
+  </div>
+</div>
+   
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="/js/select2.js"></script>
@@ -36,7 +94,54 @@
     <script src="/js/search.js"></script>
     <script src="/js/emoji.js"></script>
     <script src="/js/review.js"></script>
+    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/wishlist.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+    <script>
+const overlay = document.getElementById("loginOverlay");
+
+// close button
+document.querySelector(".close-btn").onclick = () => {
+  overlay.classList.add("hidden");
+};
+
+// outside click
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) {
+    overlay.classList.add("hidden");
+  }
+});
+
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault(); // 🔥 page reload rok diya
+
+  const formData = new FormData(loginForm);
+
+  try {
+    const res = await fetch("/login", {
+      method: "POST",
+      body: formData
+    });
+
+    // ❌ login fail → redirect hota hai
+    if (res.redirected) {
+      showPopup("Invalid username or password", "error"); // ✅ alert
+      return;
+    }
+
+    // ✅ login success
+    window.location.reload();
+
+  } catch (err) {
+    alert("Something went wrong");
+  }
+});
+
+
+</script>
     
 </body>
 </html>

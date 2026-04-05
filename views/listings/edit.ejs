@@ -1,7 +1,7 @@
 <% layout("layouts/boilerplate") %>
 
 <div class="row">
-    <div class="col-8 offset-2">
+    <div class="col-lg-8 col-md-10 col-12 mx-auto">
       <br><br>
       <h3>Edit your listing</h3>
       <form 
@@ -17,6 +17,7 @@
             name="listing[title]" 
             value="<%=listing.title%>" 
             class="form-control"
+            autocomplete="off"
             required/>
             <div class="valid-feedback">Title looks good!</div>
         </div>
@@ -34,7 +35,7 @@
 
         <div class="mb-3">
             Original Listing Image <br/>
-            <img src="<%= originalImageUrl %>"/>
+            <img src="<%= originalImageUrl %>" class="img-fluid rounded mb-2 edit-preview"/>
         </div>
         
         <div class="mb-3">
@@ -47,7 +48,7 @@
             />
         </div>
         
-        <div class="row">
+        <div class="row g-3">
             <div class="mb-3 col-md-4">
                 <label for="price" class="form-label">Price</label>
                 <input name="listing[price]"
@@ -55,13 +56,14 @@
                 value="<%=listing.price%>" 
                 type="number" 
                 class="form-control"
+                autocomplete="off"
                 required/>
                 <div class="invalid-feedback">Price should be valid</div>
            </div>
         
            <div class="mb-3 col-md-8">
              <label for="country" class="form-label">Country</label>
-             <select name="listing[country]" id="country" class="form-select" required>
+             <select name="listing[country]" id="country" class="form-select" autocomplete="off" required>
                <option value="">Select Country</option>
                <% countries.forEach(country => { %>
                  <option value="<%= country %>"
@@ -82,13 +84,16 @@
             value="<%=listing.location%>" 
             placeholder="Type any location in the world"
             class="form-control"
+            autocomplete="off"
             required/>
             <div class="invalid-feedback">Location should be valid</div>
+            <input type="hidden" id="lat" name="listing[lat]" value="<%= listing.lat %>">
+            <input type="hidden" id="lng" name="listing[lng]" value="<%= listing.lng %>">
         </div>
         
         <div class="mb-3">
           <label for="category" class="form-label">Category</label>
-          <select name="listing[category]" id="category" class="form-select" required>
+          <select name="listing[category]" id="category" class="form-select" autocomplete="off" required>
             <option value="Trending" <%= listing.category === "Trending" ? "selected" : "" %>>
               Trending
             </option>
@@ -120,7 +125,9 @@
           <div class="invalid-feedback">Please select a category</div>
         </div>
         
-        <button class="btn btn-dark edit-btn">edit</button>
+        <div class="text-center text-md-start">
+          <button class="btn btn-dark edit-btn px-4">Edit</button>
+        </div>
         <br><br>
       </form>
     </div> 

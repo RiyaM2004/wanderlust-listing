@@ -5,8 +5,17 @@ const passportLocalMongoose = require("passport-local-mongoose").default;
 const userSchema = new Schema({
     email: {
         type: String,
-        required: true
-    }
+        required: true,
+        unique: true,
+        lowercase: true
+    }, 
+
+    wishlist: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Listing"
+      }
+    ]
 });
 
 // IMPORTANT: plugin must be called on schema

@@ -2,11 +2,12 @@ if (process.env.NODE_ENV !== "production") {
     require('dotenv').config();
 }
 
+const methodOverride = require("method-override");
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
-const methodOverride = require("method-override");
+
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
 const MongoStore = require('connect-mongo');
@@ -62,11 +63,25 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
+
+
+app.use(async (req,res,next)=>{
+  res.locals.currUser = req.user;
+
+  if(req.user){
+    const user = await User.findById(req.user._id);
+    res.locals.currUser.wishlist = user.wishlist;
+  }
+
+  next();
+});
+
+
+
 // Flash & locals middleware
 app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
-    res.locals.currUser = req.user;
     res.locals.search = req.query.search || "";
     next();
 });
@@ -106,6 +121,10 @@ app.use((err, req, res, next) => {
     }
     res.status(statusCode).render("error.ejs", { message });
 });
+
+
+
+
 
 // Start server
 const port = 8080;

@@ -19,9 +19,19 @@ const listingSchema = new Schema({
     },
   },
 
-  price: Number,
-  location: String,
-  country: String,
+  price: {
+    type: Number,
+    required: true,
+    min: 0
+  },
+  location: {
+    type: String,
+    required: true
+  },
+  country: {
+    type: String,
+    required: true
+  },
 
   reviews: [
     {
@@ -32,7 +42,8 @@ const listingSchema = new Schema({
 
   owner: {
     type: Schema.Types.ObjectId,
-    ref: "User"
+    ref: "User",
+    required: true
   },
 
   lat: {

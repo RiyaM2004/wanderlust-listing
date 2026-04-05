@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Click outside close
   document.addEventListener("click", (e) => {
-    if (!pickerContainer.contains(e.target) && e.target !== emojiBtn) {
+    if (!pickerContainer.contains(e.target) && !emojiBtn.contains(e.target)) {
       pickerContainer.style.display = "none";
       pickerVisible = false;
     }

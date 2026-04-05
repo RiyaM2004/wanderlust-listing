@@ -1,29 +1,35 @@
 const input = document.getElementById("searchInput");
 const suggestionsBox = document.getElementById("suggestions");
 
-input.addEventListener("input", async () => {
-    const query = input.value.trim();
+if (input) {
 
-    if (!query) {
-        suggestionsBox.innerHTML = "";
-        return;
-    }
+  input.addEventListener("input", async () => {
 
-    const res = await fetch(`/listings/search/suggestions?q=${query}`);
-    const data = await res.json();
+      const query = input.value.trim();
 
-    suggestionsBox.innerHTML = "";
+      if (!query) {
+          suggestionsBox.innerHTML = "";
+          return;
+      }
 
-    data.forEach(item => {
-        const div = document.createElement("div");
-        div.classList.add("suggestion-item");
-        div.innerText = `${item.location}, ${item.country}`;
+      const res = await fetch(`/listings/search/suggestions?q=${query}`);
+      const data = await res.json();
 
-        div.addEventListener("click", () => {
-            input.value = item.location;
-            suggestionsBox.innerHTML = "";
-        });
+      suggestionsBox.innerHTML = "";
 
-        suggestionsBox.appendChild(div);
-    });
-});
+      data.forEach(item => {
+          const div = document.createElement("div");
+          div.classList.add("suggestion-item");
+          div.innerText = `${item.location}, ${item.country}`;
+
+          div.addEventListener("click", () => {
+              input.value = item.location;
+              suggestionsBox.innerHTML = "";
+          });
+
+          suggestionsBox.appendChild(div);
+      });
+
+  });
+
+}

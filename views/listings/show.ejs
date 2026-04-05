@@ -2,12 +2,12 @@
 
 <div class="row mt-3">
     <!-- Listing Title -->
-    <div class="col-8 offset-3">
+    <div class="col-lg-8 col-md-10 col-12 mx-auto">
         <h3><%= listing.title %></h3>    
     </div>
 
     <!-- Listing Card -->
-    <div class="card col-6 offset-3 show-card listing-card">
+    <div class="col-lg-8 col-md-10 col-12 mx-auto">
         <img 
           src="<%= listing.image.url || 'https://via.placeholder.com/600x400' %>" 
           class="card-img-top show-img"
@@ -23,19 +23,21 @@
     </div>
 
     <!-- Edit/Delete Buttons -->
-    <% if(currUser && listing.owner._id.equals(currUser._id)){ %>
-        <div class="btns">
-            <a href="/listings/<%=listing._id%>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit</a>
+    <div class="col-lg-8 col-md-10 col-12 mx-auto mt-3">
+       <% if(currUser && listing.owner._id.equals(currUser._id)){ %>
+        <div class="btns d-flex gap-2 flex-wrap">
+            <a href="/listings/<%=listing._id%>/edit" class="btn btn-dark edit-btn">Edit</a>
             <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
-                <button class="btn btn-dark offset-5">Delete</button>
+                <button class="btn btn-dark">Delete</button>
             </form>
         </div>
-    <% } %>
-    <div class="col-8 offset-3">
+      <% } %>
+    </div>
+    <div class="col-lg-8 col-md-10 col-12 mx-auto">
         <hr>
     </div>
     <!-- Reviews -->
-    <div class="col-8 offset-3  mb-3">
+    <div class="col-lg-8 col-md-10 col-12 mx-auto">
         <% if(currUser){ %>
             <h4><b>Leave a Review</b></h4>
             <form action="/listings/<%= listing._id %>/reviews" method="POST" class="needs-validation" novalidate>
@@ -80,11 +82,12 @@
         <% } %>
 
         <% if(listing.reviews.length > 0){ %>
-            <div class="row">
+            <div class="row g-3">
                 <p><b>All Reviews</b></p>
                 <% for(review of listing.reviews){ %>
-                    <div class="card col-5 ms-3 mb-3">
-                        <div class="card-body">
+                    <div class="col-md-6 col-12">
+                        <div class="card review-card h-100">
+                        <div class="card-body listing-details">
                             <!-- Reactions -->
                             <div class="review-actions mt-2">
                                 <button type="button" class="reaction-btn like-btn">
@@ -103,9 +106,11 @@
                             <p class="starability-result card-text" data-rating="<%= review.rating %>"></p>
                             <p class="card-text"><%= review.comment %></p>
                         </div>
+                    
                         <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST" class="mb-3">
                             <button class="btn btn-sm delete-btn">Delete</button>
                         </form>
+                        </div>
                     </div>
                 <% } %>
             </div>
@@ -114,7 +119,7 @@
 
     <!-- MAP SECTION -->
     
-    <div class="col-8 offset-3 mb-5">
+    <div class="col-lg-8 col-md-10 col-12 mx-auto mt-4 mb-4">
         <h3>Where you'll be</h3>
         <% if (listing.geometry && listing.geometry.coordinates) { %>
             <div
@@ -129,3 +134,5 @@
         <% } %>
     </div>
 </div>
+
+

@@ -9,30 +9,56 @@ function initLocationAutocomplete(inputId, latId, lngId) {
   suggestionsBox.classList.add("suggestions-box");
   input.parentNode.appendChild(suggestionsBox);
 
-  input.addEventListener("input", async function () {
-    const query = input.value;
-    if (query.length < 3) return;
+  let timeout;
 
-    const res = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&q=${query}`
-    );
-    const data = await res.json();
+  input.addEventListener("input", function () {
+    const query = input.value.trim();
 
-    suggestionsBox.innerHTML = "";
+    // clear previous timeout
+    clearTimeout(timeout);
 
-    data.forEach(place => {
-      const div = document.createElement("div");
-      div.innerText = place.display_name;
+    // if less than 3 chars → clear suggestions
+    if (query.length < 3) {
+      suggestionsBox.innerHTML = "";
+      return;
+    }
 
-      div.addEventListener("click", () => {
-        input.value = place.display_name;
-        latInput.value = place.lat;
-        lngInput.value = place.lon;
+    // debounce (wait 300ms before API call)
+    timeout = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&q=${query}`
+        );
+
+        if (!res.ok) throw new Error("API error");
+
+        const data = await res.json();
+
         suggestionsBox.innerHTML = "";
-      });
 
-      suggestionsBox.appendChild(div);
-    });
+        data.forEach(place => {
+          const div = document.createElement("div");
+          div.innerText = place.display_name;
+
+          div.addEventListener("click", () => {
+            input.value = place.display_name;
+
+            if (latInput && lngInput) {
+              latInput.value = place.lat;
+              lngInput.value = place.lon;
+            }
+
+            suggestionsBox.innerHTML = "";
+          });
+
+          suggestionsBox.appendChild(div);
+        });
+
+      } catch (err) {
+        console.log(err);
+        suggestionsBox.innerHTML = "<div>Error loading locations</div>";
+      }
+    }, 300);
   });
 }
 

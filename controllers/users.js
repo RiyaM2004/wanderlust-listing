@@ -5,40 +5,59 @@ module.exports.renderSignupForm = (req, res) => {
 }
 
 
-module.exports.signup = async (req, res) => {
+module.exports.signup = async (req, res, next) => {
     try {
         let { username, email, password } = req.body;
+        username = username?.trim();
+        email = email?.trim().toLowerCase();
+
+        if (!username || !email || !password) {
+            req.flash("error", "All fields are required");
+            return res.redirect("/signup");
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            req.flash("error", "Invalid email format");
+            return res.redirect("/signup");
+        }
         const newUser = new User({ email, username });
         const registeredUser = await User.register(newUser, password);
-        req.login(registeredUser, (err)=>{
-            if(err){
+
+        req.login(registeredUser, (err) => {
+            if (err) {
                 return next(err);
             }
             req.flash("success", "Welcome to wanderlust");
             res.redirect("/listings");
         })
+
     } catch (e) {
-        req.flash("error", e.message);
+        if (e.name === "UserExistsError") {
+            req.flash("error", "User already exists");
+        } else {
+            req.flash("error", e.message);
+        }
         res.redirect("/signup");
     }
 }
 
-module.exports.renderLoginForm = (req, res)=>{
+module.exports.renderLoginForm = (req, res) => {
     res.render("users/login.ejs");
 }
 
-module.exports.login = async(req, res)=>{
-        req.flash("success","Welcome back to Wanderlust!");
-        let redirectUrl = res.locals.redirectUrl || "/listings";
-        res.redirect(redirectUrl);
+module.exports.login = async (req, res) => {
+    req.flash("success", "Welcome back to Wanderlust!");
+    let redirectUrl = res.locals.redirectUrl || "/listings";
+    res.redirect(redirectUrl);
 }
 
-module.exports.logout = (req, res)=>{
-    req.logout((err)=>{
-        if(err){
+module.exports.logout = (req, res, next) => {
+    req.logout((err) => {
+        if (err) {
             return next(err);
         }
-        req.flash("success", "you are logged out!");
+        req.flash("success", "You have been logged out!");
         res.redirect("/listings");
     })
 }
