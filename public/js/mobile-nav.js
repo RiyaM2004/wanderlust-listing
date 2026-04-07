@@ -22,7 +22,6 @@ window.addEventListener("scroll", () => {
     lastScroll = currentScroll;
 });
 
-
 // ---------- ACTIVE NAV (ONLY THIS LOGIC) ----------
 window.addEventListener("pageshow", function (event) {
 
@@ -30,9 +29,7 @@ window.addEventListener("pageshow", function (event) {
   if (event.persisted) {
     window.location.reload();
   }
-
   const path = window.location.pathname;
-
   document.querySelectorAll(".bottom-item").forEach(link => {
     const href = link.getAttribute("href");
 
@@ -43,4 +40,3 @@ window.addEventListener("pageshow", function (event) {
     }
   });
 });
-

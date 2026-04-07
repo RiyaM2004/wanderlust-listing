@@ -8,7 +8,6 @@ const {storage} = require("../cloudConfig.js")
 const upload = multer({ storage })
 const Listing = require("../models/listing");
 
-
 //Search suggestion
 router.get("/search/suggestions", wrapAsync(async (req, res) => {
     const { q } = req.query;

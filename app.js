@@ -7,7 +7,6 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
-
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
 const MongoStore = require('connect-mongo');
@@ -15,7 +14,6 @@ const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
-
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
@@ -37,7 +35,7 @@ app.use(methodOverride("_method"));
 // Session store
 const store = MongoStore.create({
     mongoUrl: process.env.ATLASDB_URL,
-    collectionName: 'sessions', 
+    collectionName: 'sessions',
     touchAfter: 24 * 3600,
 });
 store.on("error", (err) => console.log("Mongo Store Error:", err));
@@ -63,20 +61,16 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
+app.use(async (req, res, next) => {
+    res.locals.currUser = req.user;
 
+    if (req.user) {
+        const user = await User.findById(req.user._id);
+        res.locals.currUser.wishlist = user.wishlist;
+    }
 
-app.use(async (req,res,next)=>{
-  res.locals.currUser = req.user;
-
-  if(req.user){
-    const user = await User.findById(req.user._id);
-    res.locals.currUser.wishlist = user.wishlist;
-  }
-
-  next();
+    next();
 });
-
-
 
 // Flash & locals middleware
 app.use((req, res, next) => {
@@ -121,10 +115,6 @@ app.use((err, req, res, next) => {
     }
     res.status(statusCode).render("error.ejs", { message });
 });
-
-
-
-
 
 // Start server
 const port = 8080;

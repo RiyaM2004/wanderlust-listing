@@ -9,7 +9,7 @@ module.exports.listingSchema = Joi.object({
     price: Joi.number().min(0).required(),
     image: Joi.any(),
 
-    lat: Joi.string().allow("", null),   // 🔥 add this
+    lat: Joi.string().allow("", null), 
     lng: Joi.string().allow("", null),
 
     category: Joi.string().valid(

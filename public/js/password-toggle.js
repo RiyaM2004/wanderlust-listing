@@ -2,7 +2,6 @@
 const passwordInput = document.getElementById("password");
 const togglePassword = document.querySelector(".toggle-password");
 
-
 // PASSWORD VALIDATION
 if (passwordInput) {
 
@@ -26,7 +25,6 @@ if (passwordInput) {
   });
 
 }
-
 
 // EYE TOGGLE
 if (togglePassword) {

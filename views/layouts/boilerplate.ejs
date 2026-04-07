@@ -116,7 +116,7 @@ overlay.addEventListener("click", (e) => {
 const loginForm = document.getElementById("loginForm");
 
 loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault(); // 🔥 page reload rok diya
+  e.preventDefault(); 
 
   const formData = new FormData(loginForm);
 
@@ -126,13 +126,12 @@ loginForm.addEventListener("submit", async (e) => {
       body: formData
     });
 
-    // ❌ login fail → redirect hota hai
     if (res.redirected) {
-      showPopup("Invalid username or password", "error"); // ✅ alert
+      showPopup("Invalid username or password", "error");
       return;
     }
 
-    // ✅ login success
+    //  login success
     window.location.reload();
 
   } catch (err) {

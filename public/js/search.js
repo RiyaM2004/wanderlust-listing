@@ -3,33 +3,33 @@ const suggestionsBox = document.getElementById("suggestions");
 
 if (input) {
 
-  input.addEventListener("input", async () => {
+    input.addEventListener("input", async () => {
 
-      const query = input.value.trim();
+        const query = input.value.trim();
 
-      if (!query) {
-          suggestionsBox.innerHTML = "";
-          return;
-      }
+        if (!query) {
+            suggestionsBox.innerHTML = "";
+            return;
+        }
 
-      const res = await fetch(`/listings/search/suggestions?q=${query}`);
-      const data = await res.json();
+        const res = await fetch(`/listings/search/suggestions?q=${query}`);
+        const data = await res.json();
 
-      suggestionsBox.innerHTML = "";
+        suggestionsBox.innerHTML = "";
 
-      data.forEach(item => {
-          const div = document.createElement("div");
-          div.classList.add("suggestion-item");
-          div.innerText = `${item.location}, ${item.country}`;
+        data.forEach(item => {
+            const div = document.createElement("div");
+            div.classList.add("suggestion-item");
+            div.innerText = `${item.location}, ${item.country}`;
 
-          div.addEventListener("click", () => {
-              input.value = item.location;
-              suggestionsBox.innerHTML = "";
-          });
+            div.addEventListener("click", () => {
+                input.value = item.location;
+                suggestionsBox.innerHTML = "";
+            });
 
-          suggestionsBox.appendChild(div);
-      });
+            suggestionsBox.appendChild(div);
+        });
 
-  });
+    });
 
 }
