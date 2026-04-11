@@ -18,8 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
       detectRetina: true
     }
   ).addTo(map);
-
-  // Default red marker
+  
   const redIcon = L.icon({
     iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
     shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
@@ -30,8 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const marker = L.marker([lat, lng], { icon: redIcon }).addTo(map);
-
-  // Transparent red circle around marker
   const circle = L.circle([lat, lng], {
     fillColor: 'red', 
     fillOpacity: 0.2,
@@ -39,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
     stroke: false 
   }).addTo(map);
 
-  // Hover icon (red circle with white home)
   const homeIconHtml = `
     <div style="
       background:red;

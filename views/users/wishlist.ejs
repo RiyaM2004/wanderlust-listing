@@ -1,61 +1,44 @@
 <% layout("/layouts/boilerplate") %>
-
 <h3 class="mt-4 mb-3">Your Wishlist</h3>
-
-
 <div id="empty-wishlist" class="<%= wishlist.length === 0 ? '' : 'd-none' %>">
   <p class="text-center">No listings in wishlist</p>
 </div>
-
-
 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 mt-3 <%= wishlist.length === 0 ? 'd-none' : '' %>">
+  <% for(let listing of wishlist){ %>
+    <div class="col">
+      <div class="card listing-card">
+        <!-- HEART BUTTON -->
+        <button class="heart-btn" data-id="<%= listing._id %>">
+          <svg 
+            class="heart-icon active"
+            data-id="<%= listing._id %>"
+            viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+              2 6 4 4 6.5 4 
+              8.24 4 9.91 4.81 11 6.09 
+              12.09 4.81 13.76 4 15.5 4 
+              18 4 20 6 20 8.5 
+              20 12.28 16.6 15.36 13.45 20.04 
+              L12 21.35z"/>
+          </svg>
+        </button>
 
-<% for(let listing of wishlist){ %>
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <img 
+            src="<%= listing.image.url %>" 
+            class="card-img-top"
+            style="height:20rem;"
+          >
 
-<div class="col">
-
-<div class="card listing-card">
-
-<!-- HEART BUTTON -->
-<button class="heart-btn" data-id="<%= listing._id %>">
-  <svg 
-    class="heart-icon active"
-    data-id="<%= listing._id %>"
-    viewBox="0 0 24 24">
-    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
-      2 6 4 4 6.5 4 
-      8.24 4 9.91 4.81 11 6.09 
-      12.09 4.81 13.76 4 15.5 4 
-      18 4 20 6 20 8.5 
-      20 12.28 16.6 15.36 13.45 20.04 
-      L12 21.35z"/>
-  </svg>
-</button>
-
-<a href="/listings/<%= listing._id %>" class="listing-link">
-
-<img 
-src="<%= listing.image.url %>" 
-class="card-img-top"
-style="height:20rem;"
->
-
-<div class="card-img-overlay"></div>
-
-<div class="card-body">
-<p class="card-text">
-<b><%= listing.title %></b> <br>
-&#8377;<%= listing.price.toLocaleString("en-IN") %>/night
-</p>
+          <div class="card-img-overlay"></div>
+          <div class="card-body">
+           <p class="card-text">
+            <b><%= listing.title %></b> <br>
+            &#8377;<%= listing.price.toLocaleString("en-IN") %>/night
+          </p>
+          </div>
+        </a>
+      </div>
+    </div>
+  <% } %>
 </div>
-
-</a>
-
-</div>
-
-</div>
-
-<% } %>
-
-</div>
-

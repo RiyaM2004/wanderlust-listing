@@ -62,14 +62,17 @@ passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
 app.use(async (req, res, next) => {
-    res.locals.currUser = req.user;
-
-    if (req.user) {
-        const user = await User.findById(req.user._id);
-        res.locals.currUser.wishlist = user.wishlist;
+    try {
+        if (req.user) {
+            const user = await User.findById(req.user._id);
+            res.locals.currUser = user;
+        } else {
+            res.locals.currUser = null;
+        }
+        next();
+    } catch (err) {
+        next(err); // ✅ IMPORTANT
     }
-
-    next();
 });
 
 // Flash & locals middleware

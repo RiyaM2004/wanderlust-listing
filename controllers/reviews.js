@@ -4,14 +4,16 @@ const Listing = require("../models/listing.js");
 module.exports.createReview= async(req, res)=>{
     let listing = await Listing.findById(req.params.id);
     if (!listing) {
-    req.flash("error", "Listing not found");
-    return res.redirect("/listings");
-}
+      req.flash("error", "Listing not found");
+      return res.redirect("/listings");
+    }
+
     let newReview = new Review(req.body.review);
     if (!req.body.review) {
-    req.flash("error", "Invalid review");
-    return res.redirect(`/listings/${req.params.id}`);
-}
+      req.flash("error", "Invalid review");
+      return res.redirect(`/listings/${req.params.id}`);
+    }
+
     newReview.author = req.user._id;
     listing.reviews.push(newReview);
     await newReview.save();
@@ -23,10 +25,10 @@ module.exports.createReview= async(req, res)=>{
 module.exports.destroyReview = async(req, res)=>{
     let {id , reviewId} = req.params;
     let listing = await Listing.findById(id);
-if (!listing) {
-    req.flash("error", "Listing not found");
-    return res.redirect("/listings");
-}
+    if (!listing) {
+      req.flash("error", "Listing not found");
+      return res.redirect("/listings");
+    }
     await Listing.findByIdAndUpdate(id, {$pull: {reviews: reviewId}})
     await Review.findByIdAndDelete(reviewId);
     

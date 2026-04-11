@@ -1,6 +1,5 @@
 const input = document.getElementById("searchInput");
 const suggestionsBox = document.getElementById("suggestions");
-
 if (input) {
 
     input.addEventListener("input", async () => {

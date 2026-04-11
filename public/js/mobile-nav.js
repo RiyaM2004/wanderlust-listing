@@ -3,7 +3,6 @@ const bottomNav = document.querySelector(".mobile-bottom-nav");
 
 // ---------- scroll hide / show ----------
 window.addEventListener("scroll", () => {
-
     let currentScroll = window.pageYOffset;
     let pageHeight = document.documentElement.scrollHeight;
     let windowHeight = window.innerHeight;
@@ -24,8 +23,6 @@ window.addEventListener("scroll", () => {
 
 // ---------- ACTIVE NAV (ONLY THIS LOGIC) ----------
 window.addEventListener("pageshow", function (event) {
-
-  // fix back cache
   if (event.persisted) {
     window.location.reload();
   }

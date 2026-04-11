@@ -69,9 +69,14 @@ document.addEventListener("DOMContentLoaded", () => {
           showPopup("Removed from wishlist", "error");
 
           if (window.location.pathname.includes("wishlist")) {
-            const card = btn.closest(".listing-card");
-            if (card) {
-              card.remove();
+            const col = btn.closest(".col");
+            if (col) {
+              col.remove();
+            }
+            const remaining = document.querySelectorAll(".col").length;
+            if (remaining === 0) {
+              document.querySelector(".row").classList.add("d-none");
+              document.getElementById("empty-wishlist").classList.remove("d-none");
             }
           }
         }
